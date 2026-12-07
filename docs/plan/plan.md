@@ -39,7 +39,7 @@ the contract:
 | Surface | Owner | Deployment boundary |
 | --- | --- | --- |
 | Authoritative artwork, generated assets, tools, and tests | `brand-kit` | Committed files are the distribution surface; consumers copy or reference them and own how they serve them. |
-| `automation/` Argo WorkflowTemplates and CronWorkflows | `brand-kit` | The `brand-kit-automation-iad-ci` ArgoCD child Application in `declarative-config` reconciles only this directory into the shared `argo-workflows` namespace. |
+| `automation/` Argo WorkflowTemplates and CronWorkflows | `brand-kit` | (2026-12-07: iad-ci is retired; these are move-list row 45, proposed RETIRE, `declarat-33d4f455`.) The `brand-kit-automation-iad-ci` ArgoCD child Application in `declarative-config` reconciles only this directory into the shared `argo-workflows` namespace. |
 | `brand-kit-ci` WorkflowTemplate, ArgoCD Application, and cluster placement | `declarative-config` | GitOps owns the CI template and reconciliation boundary; the resulting workflows run as ephemeral jobs in the shared Argo installation. |
 | Consumer repositories and profile/platform uploads | Each consumer/platform | Consumer deployment and any remediation remain outside this repository; consumer-drift is read-only and reports drift rather than pushing changes. |
 

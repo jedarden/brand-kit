@@ -351,8 +351,10 @@ It checks relative Markdown links, documented repository paths and script entry
 points, schema references, and the required pinned virtual-environment commands
 for asset generation and the Python regression suite.
 
+**CI moved off iad-ci (2026-12-07).** iad-ci is retired (unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT); nothing should depend on it. CI runs on Argo Workflows on **ardenone-cluster, namespace `ci`**: shared templates vendored under `declarative-config/k8s/ardenone-cluster/ci/` (upstream `argo-ci-templates`), triggers in `declarative-config/k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`, Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; read-only status: `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`. Porting recipe: `declarative-config/docs/spot-exit/ci-skeleton.md`. brand-kit's six iad-ci CronWorkflows (`brand-kit-automation-iad-ci` Application) are move-list row 45, **proposed RETIRE** (they watch iad-ci itself) awaiting operator approval, tracked by `declarat-33d4f455`; they are not being ported. The manual `brand-kit-ci` WorkflowTemplate is not in the move list. iad-ci names below describe the retired path, kept as the behaviour the port must preserve.
+
 The Argo `brand-kit-ci` WorkflowTemplate in `jedarden/declarative-config`
-(`k8s/iad-ci/argo-workflows/brand-kit-ci-workflowtemplate.yml`) applies the
+(`k8s/iad-ci/argo-workflows/brand-kit-ci-workflowtemplate.yml`, retired with iad-ci) applies the
 pinned toolchain and runs this acceptance sequence in order:
 
 1. Run `python3 tools/check_asset_toolchain.py` against the checked-out
