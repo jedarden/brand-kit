@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check that the scheduled brand-kit workflows are still producing successes.
+"""RETIRED: check that scheduled brand-kit workflows produce successes.
+
+Row 45 retirement removes the scheduled watchdog and its owning Application;
+this module remains only as historical contract code and is not ported to ci.
 
 This check is intentionally independent from the workflows it monitors. A
 suspended, deleted, or never-scheduled target cannot report its own absence,

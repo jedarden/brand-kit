@@ -11,6 +11,7 @@ COMMIT = "a" * 40
 FORGEJO_TOKEN = "forgejo-test-token"
 ARGO_READ_TOKEN = "argo-read-test-token"
 ARGO_SUBMIT_TOKEN = "argo-submit-test-token"
+ARGO_API_URL = "https://argo.example"
 
 
 @pytest.fixture(autouse=True)
@@ -24,6 +25,22 @@ def configured_remote_roles(monkeypatch):
             release_publish.DEFAULT_MIRROR_REPOSITORY,
         ),
     )
+    submit = consumer_drift_submit.submit_consumer_drift
+
+    def configured_submit(release_tag, **kwargs):
+        kwargs.setdefault("argo_api_url", ARGO_API_URL)
+        return submit(release_tag, **kwargs)
+
+    monkeypatch.setattr(consumer_drift_submit, "submit_consumer_drift", configured_submit)
+    main = consumer_drift_submit.main
+
+    def configured_main(argv=None):
+        arguments = list(argv) if argv is not None else []
+        if "--argo-api-url" not in arguments:
+            arguments.extend(("--argo-api-url", ARGO_API_URL))
+        return main(arguments)
+
+    monkeypatch.setattr(consumer_drift_submit, "main", configured_main)
 
 
 def published(**overrides):

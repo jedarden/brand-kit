@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Periodically verify the three credentials used by the release handoff.
+"""RETIRED row 45: periodically verify release-handoff credentials.
+
+The scheduled iad-ci probe and its owning Application are retired. This module
+remains only as historical contract code and is not ported to the ci lane.
 
 Every provider request in this module is read-only, except for the Argo
 WorkflowTemplate submission check, which uses Argo's server-side dry-run flag.

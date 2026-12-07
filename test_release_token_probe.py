@@ -7,6 +7,19 @@ from tools import release_token_probe
 from tools import release_publish
 
 
+@pytest.fixture(autouse=True)
+def configured_argo_endpoint(monkeypatch):
+    """Use an explicit test endpoint now that production defaults are retired."""
+    run_probe = release_token_probe.run_probe
+
+    def configured_probe(**kwargs):
+        if not kwargs.get("argo_api_url"):
+            kwargs["argo_api_url"] = "https://argo.example"
+        return run_probe(**kwargs)
+
+    monkeypatch.setattr(release_token_probe, "run_probe", configured_probe)
+
+
 def test_probe_checks_each_credential_without_exposing_values():
     calls = []
 

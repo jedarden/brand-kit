@@ -1,3 +1,5 @@
+"""RETIRED row-45 watcher integration tests; not a replacement-lane check."""
+
 import html
 import io
 import json
@@ -9,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 import yaml
+import pytest
 
 from tools import brand_kit_ci_failure_watch
 from tools import prune_ci_failure_watch_reports
@@ -24,6 +27,18 @@ READER_SECRET_KEY = "reader-fixture"
 PUBLISHER_ACCESS_KEY = "publisher-id"
 PUBLISHER_SECRET_KEY = "publisher-fixture"
 COMMIT = "a" * 40
+
+
+@pytest.fixture(autouse=True)
+def configured_evidence_endpoint(monkeypatch):
+    """Use an explicit test endpoint for retained retired-watcher contracts."""
+    run_watch = brand_kit_ci_failure_watch.run_watch
+
+    def configured_run_watch(token, **kwargs):
+        kwargs.setdefault("evidence_api_url", "https://argo.example")
+        return run_watch(token, **kwargs)
+
+    monkeypatch.setattr(brand_kit_ci_failure_watch, "run_watch", configured_run_watch)
 
 
 def _workflow(name, phase, finished_at, *, message=None, commit=None):

@@ -161,7 +161,7 @@ procedure is an operator gate; the client continues to make only one
 ## Recovering an ambiguous Argo submission
 
 If the consumer submitter's submission `POST` to
-`https://argo-ci.ardenone.com/api/v1/workflows/argo-workflows` times out,
+`$ARGO_API_URL/api/v1/workflows/argo-workflows` times out,
 returns a transport error or `429`/`5xx`, or responds without the expected
 deterministic workflow name, the submission outcome is unknown: the Workflow
 may exist. The submitter makes exactly one `POST` and never re-sends it. It
@@ -171,7 +171,7 @@ order:
 1. Read the exact deterministic workflow name
    `brand-kit-consumer-drift-<full release commit>` in namespace
    `argo-workflows`:
-   `GET https://argo-ci.ardenone.com/api/v1/workflows/argo-workflows/brand-kit-consumer-drift-<commit>`.
+   `GET $ARGO_API_URL/api/v1/workflows/argo-workflows/brand-kit-consumer-drift-<commit>`.
    A `404` proves that one name is absent. A successful response is checked
    against the release identity; another error or transport failure is
    inconclusive.

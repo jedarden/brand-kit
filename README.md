@@ -403,11 +403,14 @@ release), run:
 COMMIT="$(git rev-parse --verify HEAD^{commit})"
 .venv/bin/python tools/brand_kit_ci_submit.py \
   --commit "$COMMIT" \
-  --branch main
+  --branch main \
+  --argo-api-url "$ARGO_API_URL"
 ```
 
 The command uses `ARGO_SUBMIT_TOKEN` from the release-token provisioning
 contract; credentials are environment-only and never command-line options.
+`ARGO_API_URL` is an explicit operator-selected endpoint; no retired Argo host
+is used as a default.
 Record the returned workflow name, wait for `Succeeded`, and confirm its
 structured `commit` output equals `$COMMIT` before running the release
 publisher. The canonical template and any Argo Event Sensor must preserve the
@@ -569,7 +572,8 @@ release commit succeeds, use the repeatable publisher documented in
 ```bash
 .venv/bin/python tools/release_publish.py \
   --tag "$VERSION" \
-  --ci-run "brand-kit-ci/<successful-run-id>"
+  --ci-run "brand-kit-ci/<successful-run-id>" \
+  --argo-api-url "$ARGO_API_URL"
 ```
 
 The publisher performs a read-only Argo API attestation before any Forgejo
@@ -713,7 +717,8 @@ committing its site diff. The command uses that repository's Sharp toolchain;
 `icon-192.png`, and `icon-512.png` against the tagged brand-kit derivatives.
 
 The release-triggered Argo handoff is
-`.venv/bin/python tools/consumer_drift_submit.py --release-tag "$VERSION"`.
+`.venv/bin/python tools/consumer_drift_submit.py --release-tag "$VERSION" \
+--argo-api-url "$ARGO_API_URL"`.
 It requires a published, verifiable Forgejo release, revalidates the expected
 Forgejo/GitHub remote identities, waits for exact `main` and release-tag
 propagation, and submits that tag to

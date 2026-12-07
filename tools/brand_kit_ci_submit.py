@@ -49,7 +49,8 @@ def validate_branch(branch: str) -> str:
     return branch
 
 
-def argo_submit_url(api_url: str, namespace: str) -> str:
+def argo_submit_url(api_url: str | None, namespace: str) -> str:
+    api_url = release_publish.require_argo_api_url(api_url)
     if not isinstance(namespace, str) or not release_publish.WORKFLOW_NAME_PATTERN.fullmatch(
         namespace
     ):
@@ -182,7 +183,7 @@ def submit_brand_kit_ci(
     *,
     branch: str = DEFAULT_BRANCH,
     repository: str = DEFAULT_REPOSITORY,
-    argo_api_url: str = release_publish.DEFAULT_ARGO_API_URL,
+    argo_api_url: str | None = release_publish.DEFAULT_ARGO_API_URL,
     argo_namespace: str = release_publish.DEFAULT_ARGO_NAMESPACE,
     argo_token: str | None = None,
     workflow_template: str = DEFAULT_WORKFLOW_TEMPLATE,
@@ -237,8 +238,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--argo-api-url",
-        default=release_publish.DEFAULT_ARGO_API_URL,
-        help=f"Argo Workflows API base URL (default: {release_publish.DEFAULT_ARGO_API_URL})",
+        required=True,
+        help="Argo Workflows API base URL for the CI lane receiving the submission",
     )
     parser.add_argument(
         "--argo-namespace",

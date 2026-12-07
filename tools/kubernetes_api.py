@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Read Argo's Workflow objects from the in-cluster Kubernetes API.
+"""RETIRED: read Argo's Workflow objects from the in-cluster Kubernetes API.
+
+Row 45 retirement removes the scheduled watchers; this module remains only as
+historical contract code and is not ported to the replacement ci lane.
 
 argo-server on iad-ci accepts only SSO sessions (``--auth-mode=sso``), so a
 scheduled workload cannot present a bearer token to it. Workflows are

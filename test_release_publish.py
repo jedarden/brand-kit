@@ -12,6 +12,28 @@ from tools import release_publish
 
 COMMIT = "a" * 40
 ARGO_READ_TOKEN = "argo-read-test-token"
+ARGO_API_URL = "https://argo.example"
+
+
+@pytest.fixture(autouse=True)
+def configured_argo_cli(monkeypatch):
+    """Supply the explicitly selected test endpoint to CLI-focused cases."""
+    main = release_publish.main
+
+    def configured_main(argv=None):
+        arguments = list(argv) if argv is not None else []
+        if "--argo-api-url" not in arguments:
+            arguments.extend(("--argo-api-url", ARGO_API_URL))
+        return main(arguments)
+
+    monkeypatch.setattr(release_publish, "main", configured_main)
+    attest = release_publish.attest_argo_ci_run
+
+    def configured_attest(*args, **kwargs):
+        kwargs.setdefault("api_url", ARGO_API_URL)
+        return attest(*args, **kwargs)
+
+    monkeypatch.setattr(release_publish, "attest_argo_ci_run", configured_attest)
 
 
 def published(tag="v1.1.0", **overrides):
@@ -24,6 +46,15 @@ def published(tag="v1.1.0", **overrides):
     }
     record.update(overrides)
     return record
+
+
+def test_publisher_requires_an_explicit_argo_api_url():
+    assert release_publish.DEFAULT_ARGO_API_URL is None
+    with pytest.raises(SystemExit) as error:
+        release_publish.build_parser().parse_args(
+            ["--tag", "v1.1.0", "--ci-run", "brand-kit-ci-abc123"]
+        )
+    assert error.value.code == 2
 
 
 def argo_workflow(

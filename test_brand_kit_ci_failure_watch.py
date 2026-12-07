@@ -1,3 +1,5 @@
+"""RETIRED row-45 watcher tests; retained as historical contract coverage."""
+
 import io
 import json
 from datetime import datetime, timedelta, timezone
@@ -13,6 +15,18 @@ from tools import release_publish
 
 NOW = datetime(2026, 9, 27, 13, 0, tzinfo=timezone.utc)
 COMMIT = "a" * 40
+
+
+@pytest.fixture(autouse=True)
+def configured_evidence_endpoint(monkeypatch):
+    """Use an explicit test endpoint for retained retired-watcher contracts."""
+    run_watch = brand_kit_ci_failure_watch.run_watch
+
+    def configured_run_watch(token, **kwargs):
+        kwargs.setdefault("evidence_api_url", "https://argo.example")
+        return run_watch(token, **kwargs)
+
+    monkeypatch.setattr(brand_kit_ci_failure_watch, "run_watch", configured_run_watch)
 
 
 @pytest.fixture
@@ -509,7 +523,7 @@ def test_failure_without_timestamp_is_retained_for_follow_up():
             "started_at": None,
             "finished_at": None,
             "commit": None,
-            "api_url": "https://argo-ci.ardenone.com/api/v1/workflows/argo-workflows/brand-kit-ci-unknown-age",
+                "api_url": "https://argo.example/api/v1/workflows/argo-workflows/brand-kit-ci-unknown-age",
         }
     ]
 

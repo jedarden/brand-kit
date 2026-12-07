@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Compare the failure-watch manifests with their live Argo objects.
+"""RETIRED: compare the failure-watch manifests with their live Argo objects.
+
+Row 45 retirement removes the owning Application; this parity check is retained
+only as historical contract code and must not be run against a live lane.
 
 The failure watcher is application-owned: ArgoCD reads the manifests from this
 repository's ``automation/`` directory.  This check reads the live objects
@@ -22,7 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_APPLICATION_SERVER = "http://traefik-rs-manager:8001"
-APPLICATION_NAME = "brand-kit-automation-iad-ci"
+APPLICATION_NAME = "brand-kit-automation-iad-ci"  # RETIRED row 45; no live Application.
 APPLICATION_EXPECTED = {
     "apiVersion": "argoproj.io/v1alpha1",
     "kind": "Application",
@@ -198,7 +201,7 @@ def _check_application(
             + "\nlive: "
             + json.dumps(live, sort_keys=True),
         )
-    return 0, "brand-kit-automation-iad-ci Application smoke check passed"
+    return 0, "[RETIRED] brand-kit-automation-iad-ci Application smoke check passed"
 
 
 def _controlled_fields(manifest: Path) -> dict:

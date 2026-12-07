@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Validate every brand-kit Argo automation manifest before deployment.
+"""RETIRED: validate every brand-kit Argo automation manifest before deployment.
+
+Row 45 retirement removes the owning Application; this checker remains only as
+historical contract code and must not be used to deploy the retired automation.
 
 The repository owns the reusable WorkflowTemplates and CronWorkflows under
 ``automation/``.  This check keeps their Argo/Kubernetes shape, names,
@@ -41,7 +44,7 @@ WORKFLOW_TEMPLATE_SERVICE_ACCOUNTS = {
     "brand-kit-consumer-drift": "brand-kit-consumer-drift",
 }
 PARITY_WORKFLOW_NAME = "brand-kit-forgejo-github-parity"
-APPLICATION_NAME = "brand-kit-automation-iad-ci"
+APPLICATION_NAME = "brand-kit-automation-iad-ci"  # RETIRED row 45; no live Application.
 APPLICATION_NAMESPACE = "argocd"
 APPLICATION_REPOSITORY = "https://github.com/jedarden/brand-kit.git"
 APPLICATION_REVISION = "main"

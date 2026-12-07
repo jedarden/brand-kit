@@ -32,7 +32,11 @@ DEFAULT_MIRROR_REPOSITORY = "https://github.com/jedarden/brand-kit.git"
 DEFAULT_ORIGIN_REMOTE = "origin"
 DEFAULT_MIRROR_REMOTE = "github"
 DEFAULT_MAIN_BRANCH = "main"
-DEFAULT_ARGO_API_URL = "https://argo-ci.ardenone.com"
+# There is no agent write/read endpoint for the replacement CI lane.  Keep the
+# destination explicit so a retired iad-ci Argo host can never be selected by
+# default.  Operators must supply the read-only Argo endpoint for the lane
+# that produced the attestation (or use a durable attestation URL after reaping).
+DEFAULT_ARGO_API_URL: str | None = None
 DEFAULT_ARGO_NAMESPACE = "argo-workflows"
 DEFAULT_ARGO_WORKFLOW_TEMPLATE = "brand-kit-ci"
 DEFAULT_CI_ARTIFACT_HOST = "s3.ardenone.com"
@@ -1015,9 +1019,19 @@ def argo_run_name(ci_run: str) -> str:
     return ci_run
 
 
-def argo_workflow_url(api_url: str, namespace: str, ci_run: str) -> str:
+def require_argo_api_url(api_url: str | None) -> str:
+    """Require an operator-selected Argo endpoint; never infer a retired host."""
+    if not isinstance(api_url, str) or not api_url.strip():
+        raise ReleaseError(
+            "Argo API URL is required; pass --argo-api-url for the CI lane"
+        )
+    return api_url
+
+
+def argo_workflow_url(api_url: str | None, namespace: str, ci_run: str) -> str:
     """Build the read-only Argo Workflow API URL for a run."""
     run_name = argo_run_name(ci_run)
+    api_url = require_argo_api_url(api_url)
     if not isinstance(namespace, str) or not WORKFLOW_NAME_PATTERN.fullmatch(namespace):
         raise ReleaseError(f"Argo namespace is malformed: {namespace!r}")
     base = api_url.rstrip("/")
@@ -1031,7 +1045,7 @@ def argo_workflow_url(api_url: str, namespace: str, ci_run: str) -> str:
 
 def get_argo_workflow(
     ci_run: str,
-    api_url: str = DEFAULT_ARGO_API_URL,
+    api_url: str | None = DEFAULT_ARGO_API_URL,
     namespace: str = DEFAULT_ARGO_NAMESPACE,
     token: str | None = None,
 ) -> dict[str, Any]:
@@ -1351,7 +1365,7 @@ def _attested_commit_candidates(workflow: dict[str, Any]) -> list[tuple[str, str
 def attest_argo_ci_run(
     ci_run: str,
     release_commit: str,
-    api_url: str = DEFAULT_ARGO_API_URL,
+    api_url: str | None = DEFAULT_ARGO_API_URL,
     namespace: str = DEFAULT_ARGO_NAMESPACE,
     token: str | None = None,
     attestation_url: str | None = None,
@@ -1716,8 +1730,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--argo-api-url",
-        default=DEFAULT_ARGO_API_URL,
-        help=f"Argo Workflows API base URL (default: {DEFAULT_ARGO_API_URL})",
+        required=True,
+        help="Argo Workflows API base URL for the CI lane that produced the run",
     )
     parser.add_argument(
         "--argo-namespace",

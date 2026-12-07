@@ -247,6 +247,7 @@ consumer, run the release publisher's read-only gate from
 .venv/bin/python tools/release_publish.py \
   --tag "$VERSION" \
   --ci-run "brand-kit-ci/<successful-run-id>" \
+  --argo-api-url "$ARGO_API_URL" \
   --verify-only
 ```
 

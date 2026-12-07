@@ -25,7 +25,7 @@
       "started_at": "2026-09-27T12:01:00Z",
       "finished_at": "2026-09-27T12:15:00Z",
       "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "api_url": "https://argo-ci.ardenone.com/api/v1/workflows/argo-workflows/brand-kit-ci-regression-123"
+      "api_url": "https://argo.example/api/v1/workflows/argo-workflows/brand-kit-ci-regression-123"
     }
   ],
   "attestations": []

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check the failure-watch window and cadence against both Argo retention axes.
+"""RETIRED: check the failure-watch window and cadence against Argo retention.
+
+Row 45 retirement removes the scheduled watcher and its owning Application;
+this module remains only as historical contract code and is not ported to ci.
 
 The watcher lives in this repository, while iad-ci's Argo controller defaults
 live in declarative-config.  The WorkflowTemplate carries the expected

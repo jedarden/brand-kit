@@ -128,7 +128,8 @@ Then publish and verify the exact tag with:
 ```bash
 .venv/bin/python tools/release_publish.py \
   --tag "$VERSION" \
-  --ci-run "brand-kit-ci/<successful-run-id>"
+  --ci-run "brand-kit-ci/<successful-run-id>" \
+  --argo-api-url "$ARGO_API_URL"
 ```
 
 The publisher refuses a tag that is not annotated, is not at `HEAD`, or is not

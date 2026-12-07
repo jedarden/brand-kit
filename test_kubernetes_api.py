@@ -1,3 +1,5 @@
+"""RETIRED row-45 Kubernetes watcher API tests; retained for history only."""
+
 import ssl
 
 import pytest

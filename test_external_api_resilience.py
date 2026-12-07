@@ -694,7 +694,7 @@ CONSUMER_SUBMITTER_WORKFLOW = f"brand-kit-consumer-drift-{CONSUMER_SUBMITTER_COM
 CONSUMER_FORGEJO_RELEASE_URL = (
     "https://git.ardenone.com/api/v1/repos/jedarden/brand-kit/releases/tags/v1.1.0"
 )
-CONSUMER_ARGO_BASE_URL = "https://argo-ci.ardenone.com/api/v1/workflows/argo-workflows"
+CONSUMER_ARGO_BASE_URL = "https://argo.example/api/v1/workflows/argo-workflows"
 CONSUMER_ARGO_LIST_URL = (
     f"{CONSUMER_ARGO_BASE_URL}?labelSelector=workflows.argoproj.io%2Fworkflow-template%3D"
     "brand-kit-consumer-drift&limit=1000"
@@ -741,6 +741,7 @@ def _run_consumer_submitter(**overrides):
         "forgejo_token": "forgejo-submitter-token",
         "argo_token": "argo-submit-token",
         "argo_read_token": "argo-read-token",
+        "argo_api_url": "https://argo.example",
     }
     arguments.update(overrides)
     return consumer_drift_submit.submit_consumer_drift("v1.1.0", **arguments)
@@ -1032,7 +1033,7 @@ def test_ambiguous_argo_submission_recovery_is_documented():
     assert "Recovering an ambiguous Argo submission" in prose
     assert "brand-kit-consumer-drift-<full release commit>" in prose
     assert (
-        "GET https://argo-ci.ardenone.com/api/v1/workflows/argo-workflows/"
+        "GET $ARGO_API_URL/api/v1/workflows/argo-workflows/"
         "brand-kit-consumer-drift-<commit>" in prose
     )
     assert "A truncated list (`metadata.continue`)" in prose

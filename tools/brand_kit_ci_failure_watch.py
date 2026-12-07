@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Find recent brand-kit-ci runs for owner routing and durable CI evidence.
+"""RETIRED: find recent brand-kit-ci runs for owner routing and durable CI evidence.
+
+Row 45 retirement removes the scheduled watcher and its owning Application;
+this module remains only as historical contract code and is not ported to ci.
 
 The watcher is deliberately read-only.  It lists Workflow records through the
 in-cluster Kubernetes API with the pod's own ServiceAccount token (argo-server

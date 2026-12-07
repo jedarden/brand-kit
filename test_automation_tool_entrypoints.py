@@ -1,4 +1,6 @@
-"""Every tool a WorkflowTemplate runs must start as a script from any cwd.
+"""RETIRED row-45 entrypoint checks; retained as historical contract coverage.
+
+Every tool a WorkflowTemplate runs must start as a script from any cwd.
 
 The templates invoke ``python3 /brand-kit/tools/<tool>.py`` from outside the
 checkout, where ``from tools import ...`` only resolves if the script puts the

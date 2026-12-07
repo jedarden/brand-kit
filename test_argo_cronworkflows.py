@@ -1,3 +1,5 @@
+"""RETIRED row-45 CronWorkflow checks; no scheduled watchdogs are ported."""
+
 from pathlib import Path
 
 import pytest

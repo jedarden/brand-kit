@@ -75,7 +75,8 @@ use the patch rule and this same ordering.
    COMMIT="$(git rev-parse --verify HEAD^{commit})"
    .venv/bin/python tools/brand_kit_ci_submit.py \
      --commit "$COMMIT" \
-     --branch main
+     --branch main \
+     --argo-api-url "$ARGO_API_URL"
    ```
 
    This passes the full SHA as the WorkflowTemplate's `revision` parameter;
@@ -168,7 +169,8 @@ attachment blocks synchronization.
 ```bash
 .venv/bin/python tools/release_publish.py \
   --tag "$VERSION" \
-  --ci-run "brand-kit-ci/<workflow-run-name>"
+  --ci-run "brand-kit-ci/<workflow-run-name>" \
+  --argo-api-url "$ARGO_API_URL"
 ```
 
 If the named Workflow has already been reaped, add the durable attestation
@@ -178,6 +180,7 @@ object captured by the 5-minute watcher:
 .venv/bin/python tools/release_publish.py \
   --tag "$VERSION" \
   --ci-run "brand-kit-ci/<workflow-run-name>" \
+  --argo-api-url "$ARGO_API_URL" \
   --ci-attestation-url \
   "https://s3.ardenone.com/needle-ci-artifacts/attestations/brand-kit-ci/v1/<watcher-workflow-uid>/attestations.json"
 ```
@@ -256,6 +259,7 @@ consumer run:
 .venv/bin/python tools/release_publish.py \
   --tag "$VERSION" \
   --ci-run "brand-kit-ci/<successful-run-id>" \
+  --argo-api-url "$ARGO_API_URL" \
   --verify-only
 ```
 
@@ -272,7 +276,8 @@ exact tag and commit to the Argo `WorkflowTemplate`:
 
 ```bash
 .venv/bin/python tools/consumer_drift_submit.py \
-  --release-tag "$VERSION"
+  --release-tag "$VERSION" \
+  --argo-api-url "$ARGO_API_URL"
 ```
 
 The submitter's reconciliation is deliberately a one-way procedure because

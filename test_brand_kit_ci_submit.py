@@ -8,6 +8,26 @@ from tools import brand_kit_ci_submit, release_publish
 COMMIT = "a" * 40
 OTHER_COMMIT = "b" * 40
 ARGO_SUBMIT_TOKEN = "argo-submit-test-token"
+ARGO_API_URL = "https://argo.example"
+
+
+@pytest.fixture(autouse=True)
+def configured_argo_endpoint(monkeypatch):
+    """Keep submitter unit cases explicit about their test API endpoint."""
+    submit = brand_kit_ci_submit.submit_brand_kit_ci
+
+    def configured_submit(commit, **kwargs):
+        kwargs.setdefault("argo_api_url", ARGO_API_URL)
+        return submit(commit, **kwargs)
+
+    monkeypatch.setattr(brand_kit_ci_submit, "submit_brand_kit_ci", configured_submit)
+    attest = release_publish.attest_argo_ci_run
+
+    def configured_attest(*args, **kwargs):
+        kwargs.setdefault("api_url", ARGO_API_URL)
+        return attest(*args, **kwargs)
+
+    monkeypatch.setattr(release_publish, "attest_argo_ci_run", configured_attest)
 
 
 def submitted_workflow(commit=COMMIT, branch="main", run="brand-kit-ci-abc123", **overrides):

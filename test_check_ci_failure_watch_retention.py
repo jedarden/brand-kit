@@ -1,3 +1,5 @@
+"""RETIRED row-45 retention tests; retained as historical contract coverage."""
+
 from pathlib import Path
 
 import pytest

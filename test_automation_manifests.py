@@ -1,3 +1,5 @@
+"""RETIRED row-45 manifest checks; retained as historical contract coverage."""
+
 import json
 from pathlib import Path
 import shutil

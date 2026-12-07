@@ -1,3 +1,4 @@
+# RETIRED row 45: the iad-ci Application and scheduled check are removed.
 apiVersion: argoproj.io/v1alpha1
 kind: WorkflowTemplate
 metadata:

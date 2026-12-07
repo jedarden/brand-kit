@@ -1,3 +1,5 @@
+"""RETIRED row-45 parity tests; retained as historical contract coverage."""
+
 from pathlib import Path
 import json
 import subprocess

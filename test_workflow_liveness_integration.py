@@ -1,3 +1,5 @@
+"""RETIRED row-45 liveness integration tests; not a replacement-lane check."""
+
 import json
 import os
 from datetime import datetime, timedelta, timezone

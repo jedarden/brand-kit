@@ -29,7 +29,8 @@ RELEASE_COMMIT_LABEL = f"{IDENTITY_LABEL_PREFIX}/release-commit"
 OBJECT_ID_PATTERN = re.compile(r"^[0-9a-fA-F]{40,64}$")
 
 
-def argo_workflows_url(api_url: str, namespace: str) -> str:
+def argo_workflows_url(api_url: str | None, namespace: str) -> str:
+    api_url = release_publish.require_argo_api_url(api_url)
     if not isinstance(namespace, str) or not release_publish.WORKFLOW_NAME_PATTERN.fullmatch(
         namespace
     ):
@@ -374,7 +375,7 @@ def submit_consumer_drift(
     forgejo_api_url: str = release_publish.DEFAULT_API_URL,
     repository: str = release_publish.DEFAULT_REPOSITORY,
     forgejo_token: str | None = None,
-    argo_api_url: str = release_publish.DEFAULT_ARGO_API_URL,
+    argo_api_url: str | None = release_publish.DEFAULT_ARGO_API_URL,
     argo_namespace: str = release_publish.DEFAULT_ARGO_NAMESPACE,
     argo_token: str | None = None,
     argo_read_token: str | None = None,

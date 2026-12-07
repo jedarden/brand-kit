@@ -1,3 +1,5 @@
+"""RETIRED row-45 liveness tests; retained as historical contract coverage."""
+
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
