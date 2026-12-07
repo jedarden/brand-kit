@@ -2,7 +2,7 @@
 
 The row-45 iad-ci automation is retired as of 2026-12-07. The six scheduled
 workflows and the parity hook in this directory are retained only as historical
-source until the declarative-config owner removes the
+source until the declarative-config owner removes the RETIRED
 `brand-kit-automation-iad-ci` Application. They must not be ported to the
 ardenone-cluster `ci` lane; lane health is covered by `ci-lane-canary`.
 
